@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sanjana Shimpi — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --cream: #f7f4ef;
+  --parchment: #ede9e1;
+  --ink: #1a1714;
+  --ink-soft: #3d3830;
+  --muted: #8c8278;
+  --rule: #d4cfc6;
+  --accent: #8b4a2f;
+  --accent-light: #c27b5a;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'DM Sans', sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-weight: 300;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+body::after {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 999; opacity: 0.6;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.2rem 4rem;
+  background: rgba(247,244,239,0.93);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--rule);
+}
+.nav-logo { font-family: var(--serif); font-size: 1.1rem; font-weight: 600; letter-spacing: 0.04em; color: var(--ink); }
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a { font-family: var(--sans); font-size: 0.7rem; font-weight: 400; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+.nav-links a:hover { color: var(--accent); }
+
+/* HERO */
+#home {
+  min-height: 100vh;
+  display: grid; grid-template-columns: 1fr 1fr;
+  align-items: end;
+  padding: 7rem 4rem 5rem; gap: 4rem;
+  border-bottom: 1px solid var(--rule);
+}
+.hero-vol { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 2.5rem; }
+.hero-name { font-family: var(--serif); font-size: clamp(3.8rem, 7.5vw, 7rem); font-weight: 300; line-height: 0.95; letter-spacing: -0.02em; color: var(--ink); margin-bottom: 1.75rem; }
+.hero-name em { font-style: italic; color: var(--accent); }
+.hero-title-row { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+.hero-rule { flex: 1; height: 1px; background: var(--rule); }
+.hero-title { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.hero-bio { font-size: 1rem; color: var(--ink-soft); line-height: 1.85; max-width: 480px; font-weight: 300; }
+.hero-links { display: flex; gap: 0.75rem; margin-top: 2rem; flex-wrap: wrap; }
+.hero-right { display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100%; }
+
+/* photo */
+.hero-photo-wrap {
+  display: flex; flex-direction: column; align-items: center;
+}
+.hero-photo {
+  width: 220px; height: 270px;
+  border-radius: 8px;
+  object-fit: cover; object-position: top center;
+  border: 1px solid var(--rule);
+  box-shadow: 0 12px 40px rgba(139,74,47,0.15);
+}
+.hero-index { font-family: var(--serif); border-top: 1px solid var(--rule); padding-top: 1.25rem; }
+.hero-index div { display: flex; justify-content: space-between; padding: 0.45rem 0; border-bottom: 1px solid var(--rule); font-size: 0.85rem; }
+.hero-index div span:first-child { color: var(--muted); font-style: italic; }
+.hero-index div span:last-child { color: var(--ink); font-weight: 400; }
+
+/* BUTTONS */
+.btn { font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; padding: 0.7rem 1.5rem; text-decoration: none; transition: all 0.2s; cursor: pointer; border: none; }
+.btn-filled { background: var(--ink); color: var(--cream); }
+.btn-filled:hover { background: var(--accent); }
+.btn-ghost { background: transparent; color: var(--ink); border: 1px solid var(--rule); }
+.btn-ghost:hover { border-color: var(--ink); }
+
+/* SECTIONS */
+.page-section { padding: 5.5rem 4rem; border-bottom: 1px solid var(--rule); }
+.section-header { display: flex; align-items: baseline; gap: 2rem; margin-bottom: 3.5rem; }
+.section-num { font-family: var(--serif); font-size: 0.8rem; color: var(--muted); font-style: italic; }
+.section-title { font-family: var(--serif); font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 300; letter-spacing: -0.01em; color: var(--ink); line-height: 1; }
+.section-title em { font-style: italic; color: var(--accent); }
+.section-rule { flex: 1; height: 1px; background: var(--rule); margin-bottom: 0.4rem; }
+
+/* ABOUT */
+.about-layout { display: grid; grid-template-columns: 2fr 3fr; gap: 5rem; align-items: start; }
+.about-label { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.4rem; }
+.about-value { font-family: var(--serif); font-size: 1rem; color: var(--ink); padding-bottom: 0.8rem; margin-bottom: 0.8rem; border-bottom: 1px solid var(--rule); }
+.about-objective { font-family: var(--serif); font-size: 1.25rem; font-weight: 300; line-height: 1.75; color: var(--ink-soft); margin-bottom: 2rem; font-style: italic; }
+.trait-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem; }
+.trait-block h4 { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem; }
+.trait-item { font-size: 0.88rem; color: var(--ink-soft); padding: 0.35rem 0; border-bottom: 1px solid var(--rule); display: flex; align-items: center; gap: 0.6rem; }
+.trait-item::before { content: '—'; color: var(--rule); font-size: 0.75rem; }
+
+/* BEYOND — hobbies */
+.beyond-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+.beyond-card {
+  border: 1px solid var(--rule);
+  padding: 2rem 1.75rem;
+  position: relative;
+  transition: border-color 0.2s;
+}
+.beyond-card:hover { border-color: var(--accent); }
+.beyond-card-num { font-family: var(--serif); font-size: 3rem; font-weight: 300; color: var(--parchment); font-style: italic; line-height: 1; margin-bottom: 0.5rem; }
+.beyond-card-title { font-family: var(--serif); font-size: 1.3rem; font-weight: 600; color: var(--ink); margin-bottom: 0.75rem; }
+.beyond-card-text { font-size: 0.88rem; color: var(--muted); line-height: 1.8; }
+
+/* WRITING SECTION */
+.writing-layout { display: grid; grid-template-columns: 1fr 1.6fr; gap: 5rem; align-items: start; }
+.writing-pull {
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--ink);
+  font-style: italic;
+  border-left: 2px solid var(--accent);
+  padding-left: 1.5rem;
+}
+.writing-body { font-size: 0.92rem; color: var(--ink-soft); line-height: 1.9; }
+.writing-body p + p { margin-top: 1rem; }
+
+/* SKILLS */
+.skills-columns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5rem; }
+.skill-col h3 { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.25rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--rule); }
+.skill-entry { font-size: 0.9rem; color: var(--ink-soft); padding: 0.4rem 0; border-bottom: 1px solid transparent; transition: border-color 0.2s, color 0.2s; }
+.skill-entry:hover { color: var(--accent); border-bottom-color: var(--rule); }
+
+/* PROJECTS */
+.projects-list { display: flex; flex-direction: column; }
+.project-row { padding: 2.5rem 0; border-bottom: 1px solid var(--rule); display: flex; flex-direction: column; gap: 0.75rem; }
+.project-row:first-child { border-top: 1px solid var(--rule); }
+.project-row-top { display: flex; align-items: baseline; gap: 1.5rem; }
+.project-num { font-family: var(--serif); font-size: 2rem; font-weight: 300; color: var(--rule); line-height: 1; font-style: italic; flex-shrink: 0; }
+.project-name { font-family: var(--serif); font-size: 1.5rem; font-weight: 300; color: var(--ink); line-height: 1.2; }
+.project-obj { font-size: 0.73rem; letter-spacing: 0.08em; color: var(--muted); text-transform: uppercase; padding-left: 3.5rem; }
+.project-body { padding-left: 3.5rem; }
+.project-desc { font-size: 0.9rem; color: var(--ink-soft); line-height: 1.8; margin-bottom: 0.75rem; max-width: 680px; }
+.project-stack { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
+.stack-item { font-size: 0.7rem; letter-spacing: 0.1em; color: var(--muted); text-transform: uppercase; border: 1px solid var(--rule); padding: 0.2rem 0.6rem; }
+.project-link { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); text-decoration: none; display: inline-block; transition: letter-spacing 0.2s; }
+.project-link:hover { letter-spacing: 0.18em; }
+
+/* CERTIFICATIONS */
+.cert-table { width: 100%; border-collapse: collapse; }
+.cert-table th { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); text-align: left; padding: 0.75rem 1rem 0.75rem 0; border-bottom: 1px solid var(--ink); }
+.cert-table td { padding: 1.1rem 1rem 1.1rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.cert-name { font-family: var(--serif); font-size: 1.05rem; color: var(--ink); }
+.cert-platform { font-size: 0.85rem; color: var(--muted); }
+.cert-year { font-family: var(--serif); font-size: 1rem; font-style: italic; color: var(--accent); }
+
+/* INTERNSHIP / EXPERIENCE */
+.internship-layout { display: grid; grid-template-columns: 200px 1fr; gap: 4rem; }
+.intern-date { font-family: var(--serif); font-size: 0.9rem; font-style: italic; color: var(--muted); padding-top: 0.2rem; }
+.intern-org { font-family: var(--serif); font-size: 1.5rem; font-weight: 300; color: var(--ink); margin-bottom: 0.25rem; }
+.intern-role { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+.intern-desc { font-size: 0.9rem; color: var(--ink-soft); line-height: 1.85; margin-bottom: 0.85rem; }
+.chip-row { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.chip { font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.3rem 0.75rem; border: 1px solid var(--rule); color: var(--muted); }
+
+/* CONTACT */
+.contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+.contact-headline { font-family: var(--serif); font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 300; line-height: 1.3; color: var(--ink); font-style: italic; margin-bottom: 1.75rem; }
+.contact-line { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; border-bottom: 1px solid var(--rule); text-decoration: none; transition: border-color 0.2s; }
+.contact-line:hover { border-bottom-color: var(--ink); }
+.contact-line-label { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+.contact-line-value { font-family: var(--serif); font-size: 1rem; color: var(--ink); }
+.contact-form-label { font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 0.4rem; }
+.contact-input { width: 100%; background: transparent; border: none; border-bottom: 1px solid var(--rule); padding: 0.5rem 0; font-family: var(--sans); font-size: 0.9rem; font-weight: 300; color: var(--ink); outline: none; margin-bottom: 1.5rem; transition: border-color 0.2s; }
+.contact-input:focus { border-bottom-color: var(--ink); }
+
+/* FOOTER */
+footer { border-top: 1px solid var(--rule); padding: 2rem 4rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; letter-spacing: 0.1em; color: var(--muted); text-transform: uppercase; }
+
+/* ANIMATIONS */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1); }
+.reveal.in { opacity: 1; transform: none; }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+@keyframes fadeSlide { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.hero-left > * { animation: fadeSlide 1s cubic-bezier(0.16,1,0.3,1) both; }
+.hero-left > *:nth-child(1) { animation-delay: 0.1s; }
+.hero-left > *:nth-child(2) { animation-delay: 0.2s; }
+.hero-left > *:nth-child(3) { animation-delay: 0.3s; }
+.hero-left > *:nth-child(4) { animation-delay: 0.4s; }
+.hero-left > *:nth-child(5) { animation-delay: 0.5s; }
+.hero-right { animation: fadeSlide 1s 0.5s cubic-bezier(0.16,1,0.3,1) both; }
+
+/* RESPONSIVE */
+@media (max-width: 1100px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { gap: 1rem; }
+  #home { grid-template-columns: 1fr 380px; padding: 7rem 2rem 4rem; gap: 2rem; }
+  .page-section { padding: 4rem 2rem; }
+  .about-layout, .contact-layout, .writing-layout { grid-template-columns: 1fr; gap: 2rem; }
+  .skills-columns { grid-template-columns: 1fr 1fr; }
+  .beyond-grid { grid-template-columns: 1fr; }
+  .project-stack { flex-direction: row; }
+  .internship-layout { grid-template-columns: 1fr; gap: 0.5rem; }
+  footer { padding: 1.5rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+}
+@media (max-width: 768px) {
+  #home { grid-template-columns: 1fr; }
+  .hero-right { display: none; }
+  .beyond-grid { grid-template-columns: 1fr; }
+  .skills-columns { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Sanjana Shimpi</div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#beyond">Beyond</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#certifications">Courses</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-left">
+    <div class="hero-vol">Portfolio — Computer Engineering · B.Tech 2023–2027</div>
+    <h1 class="hero-name">Sanjana<br><em>Shimpi</em></h1>
+    <div class="hero-title-row">
+      <div class="hero-rule"></div>
+      <span class="hero-title">Computer Engineering Student</span>
+    </div>
+    <p class="hero-bio">
+      Developing expertise in UI design, Java, and C programming. Passionate about efficient software solutions and collaborative problem-solving — with a love for dancing, swimming, and the written word on the side.
+    </p>
+    <div class="hero-links">
+      <a href="#projects" class="btn btn-filled">View Work</a>
+      <a href="https://github.com/sanjana-shimpi" target="_blank" class="btn btn-ghost">GitHub</a>
+      <a href="https://linkedin.com/in/sanjana-shimpi" target="_blank" class="btn btn-ghost">LinkedIn</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-photo-wrap">
+      <img class="hero-photo" src="data:image/png;base64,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" alt="Sanjana Shimpi"/>
+    </div>
+    <div class="hero-index">
+      <div><span>Degree</span><span>B.Tech Computer Engineering</span></div>
+      <div><span>College</span><span>Shah and Anchor Kutchhi Engg.</span></div>
+      <div><span>Status</span><span>Open to Opportunities</span></div>
+      <div><span>Based in</span><span>Mumbai, India</span></div>
+      <div><span>Email</span><span>sanjanashimpi13@gmail.com</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<div class="page-section" id="about">
+  <div class="section-header reveal">
+    <span class="section-num">i.</span>
+    <h2 class="section-title">About <em>Me</em></h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="about-layout">
+    <div class="reveal">
+      <div class="about-label">Full Name</div>
+      <div class="about-value">Sanjana Shimpi</div>
+      <div class="about-label">Degree</div>
+      <div class="about-value">B.Tech Computer Engineering</div>
+      <div class="about-label">College</div>
+      <div class="about-value">Shah and Anchor Kutchhi Engineering College</div>
+      <div class="about-label">Schooling</div>
+      <div class="about-value">S.T.T.K Mahajan High School & Jr College</div>
+      <div class="about-label">Email</div>
+      <div class="about-value">sanjanashimpi13@gmail.com</div>
+      <div class="about-label">Phone</div>
+      <div class="about-value">9375897816</div>
+    </div>
+    <div class="reveal reveal-delay-1">
+      <p class="about-objective">
+        "To leverage my skills in Java, C, and C++ programming, alongside my passion for learning and problem-solving, to design efficient and user-friendly software solutions that enhance lives and advance technological progress."
+      </p>
+      <div class="trait-grid">
+        <div class="trait-block">
+          <h4>Strengths</h4>
+          <div class="trait-item">Strong Analytical Skills</div>
+          <div class="trait-item">Communication</div>
+          <div class="trait-item">Problem Solver</div>
+          <div class="trait-item">Research & Preparation</div>
+          <div class="trait-item">Conflict Management</div>
+        </div>
+        <div class="trait-block">
+          <h4>Working On</h4>
+          <div class="trait-item">Decision Making</div>
+          <div class="trait-item">Observation Skills</div>
+          <div class="trait-item">Leadership</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BEYOND ACADEMICS -->
+<div class="page-section" id="beyond">
+  <div class="section-header reveal">
+    <span class="section-num">ii.</span>
+    <h2 class="section-title">Beyond the <em>Code</em></h2>
+    <div class="section-rule"></div>
+  </div>
+  <p class="reveal" style="font-size:0.95rem;color:var(--muted);max-width:620px;line-height:1.9;margin-bottom:3rem;">
+    Engineering is what I do — but it is far from all that I am. Life outside the terminal window is just as rich, joyful, and intentional.
+  </p>
+  <div class="beyond-grid reveal">
+    <div class="beyond-card">
+      <div class="beyond-card-num">01</div>
+      <div class="beyond-card-title">Dancer</div>
+      <p class="beyond-card-text">Dance has been part of my life for as long as I can remember. There's a unique kind of freedom in movement — the way a rhythm can carry an entire emotion without a single word.</p>
+    </div>
+    <div class="beyond-card">
+      <div class="beyond-card-num">02</div>
+      <div class="beyond-card-title">Singer</div>
+      <p class="beyond-card-text">Music is my quiet companion. Singing — whether alone or with others — is how I reconnect with myself, especially after long hours of debugging and design.</p>
+    </div>
+    <div class="beyond-card">
+      <div class="beyond-card-num">03</div>
+      <div class="beyond-card-title">Swimmer</div>
+      <p class="beyond-card-text">The pool is where I think most clearly. Swimming teaches patience, rhythm, and breath — disciplines that quietly translate into the way I approach complex problems.</p>
+    </div>
+  </div>
+
+  <!-- Writing subsection -->
+  <div style="margin-top:4rem;" id="writing">
+    <div style="font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);margin-bottom:2.5rem;display:flex;align-items:center;gap:1rem;" class="reveal">
+      <span style="display:inline-block;width:20px;height:1px;background:var(--accent);"></span>
+      The Written Word
+    </div>
+    <div class="writing-layout reveal">
+      <div>
+        <p class="writing-pull">
+          "I have always believed that the best engineers are also the best storytellers."
+        </p>
+      </div>
+      <div class="writing-body">
+        <p>
+          Alongside the world of circuits and compilers, I carry a deep and abiding love for literature. Writing is not just a hobby for me — it is an aspiration, a parallel life I tend to carefully.
+        </p>
+        <p>
+          I find myself drawn to the craft of authors who build entire universes with nothing but language. I appreciate their discipline, their patience, and the courage it takes to put something raw and honest on the page. Reading is how I travel; writing is how I find my way home.
+        </p>
+        <p>
+          One day, I hope to author something of my own — not just code that compiles, but words that linger. The engineer and the writer in me are not opposites; they are the same person reaching for clarity in two different languages.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<div class="page-section" id="skills">
+  <div class="section-header reveal">
+    <span class="section-num">iii.</span>
+    <h2 class="section-title"><em>Technical</em> Skills</h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="skills-columns">
+    <div class="skill-col reveal">
+      <h3>Languages</h3>
+      <div class="skill-entry">Java (Spring)</div>
+      <div class="skill-entry">C Programming</div>
+      <div class="skill-entry">C++</div>
+      <div class="skill-entry">HTML / CSS</div>
+    </div>
+    <div class="skill-col reveal reveal-delay-1">
+      <h3>Concepts</h3>
+      <div class="skill-entry">UI Design</div>
+      <div class="skill-entry">Access Control Systems</div>
+      <div class="skill-entry">Arduino / Embedded</div>
+      <div class="skill-entry">Web Development</div>
+    </div>
+    <div class="skill-col reveal reveal-delay-2">
+      <h3>Tools</h3>
+      <div class="skill-entry">Git & GitHub</div>
+      <div class="skill-entry">VS Code</div>
+      <div class="skill-entry">Arduino IDE</div>
+    </div>
+    <div class="skill-col reveal reveal-delay-3">
+      <h3>Soft Skills</h3>
+      <div class="skill-entry">Analytical Thinking</div>
+      <div class="skill-entry">Communication</div>
+      <div class="skill-entry">Research</div>
+      <div class="skill-entry">Conflict Management</div>
+      <div class="skill-entry">Decision Making</div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<div class="page-section" id="projects">
+  <div class="section-header reveal">
+    <span class="section-num">iv.</span>
+    <h2 class="section-title">Selected <em>Work</em></h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="projects-list reveal">
+
+    <div class="project-row">
+      <div class="project-row-top">
+        <div class="project-num">1</div>
+        <div class="project-name">Biometric Smart Door Lock</div>
+      </div>
+      <div class="project-obj">Embedded Systems · Security</div>
+      <div class="project-body">
+        <p class="project-desc">Developed a secure door lock using Arduino Uno and a fingerprint sensor, applying C++ and basic electronics for biometric access control. Built to demonstrate practical application of embedded systems in real-world security.</p>
+        <div class="project-stack">
+          <span class="stack-item">Arduino Uno</span>
+          <span class="stack-item">C++</span>
+          <span class="stack-item">Fingerprint Sensor</span>
+        </div>
+        <a href="https://github.com/sanjana-shimpi/biometric-door-lock" target="_blank" class="project-link">View Repository →</a>
+      </div>
+    </div>
+
+    <div class="project-row">
+      <div class="project-row-top">
+        <div class="project-num">2</div>
+        <div class="project-name">Tourism Management Website</div>
+      </div>
+      <div class="project-obj">Web Development · Java</div>
+      <div class="project-body">
+        <p class="project-desc">Developed a Tourism Management Website using Java to provide basic travel information and planning tools. Implemented core website functionalities including content display, navigation, and interactive planning features.</p>
+        <div class="project-stack">
+          <span class="stack-item">Java</span>
+          <span class="stack-item">HTML / CSS</span>
+          <span class="stack-item">Web Development</span>
+        </div>
+        <a href="https://github.com/sanjana-shimpi/tourism-management" target="_blank" class="project-link">View Repository →</a>
+      </div>
+    </div>
+
+    <div class="project-row">
+      <div class="project-row-top">
+        <div class="project-num">3</div>
+        <div class="project-name">Space Weather Research</div>
+      </div>
+      <div class="project-obj">R&D Cell · Space Innovation</div>
+      <div class="project-body">
+        <p class="project-desc">Conceptualised and presented an innovative space research idea in the Space Weather Event under the college R&D Cell. Selected among the top 3 by the event's chief guest, the CEO of Blue Soft Company, for its potential and originality.</p>
+        <div class="project-stack">
+          <span class="stack-item">Research</span>
+          <span class="stack-item">Presentation</span>
+          <span class="stack-item">Innovation</span>
+        </div>
+        <a href="https://github.com/sanjana-shimpi/space-weather-research" target="_blank" class="project-link">View Repository →</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- CERTIFICATIONS / COURSES -->
+<div class="page-section" id="certifications">
+  <div class="section-header reveal">
+    <span class="section-num">v.</span>
+    <h2 class="section-title"><em>Courses</em> & Training</h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="reveal">
+    <table class="cert-table">
+      <thead>
+        <tr>
+          <th>Course</th>
+          <th>Platform</th>
+          <th>Area</th>
+          <th>Year</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div class="cert-name">Design a User Interface (GUI) for iOS Mobile Apps</div></td>
+          <td><div class="cert-platform">Infosys</div></td>
+          <td><div class="cert-platform">UI Design</div></td>
+          <td><div class="cert-year">2024</div></td>
+        </tr>
+        <tr>
+          <td><div class="cert-name">CLA: Programming Essentials in C</div></td>
+          <td><div class="cert-platform">Cisco Networking Academy</div></td>
+          <td><div class="cert-platform">C Programming</div></td>
+          <td><div class="cert-year">2024</div></td>
+        </tr>
+        <tr>
+          <td><div class="cert-name">Introduction to CyberSecurity</div></td>
+          <td><div class="cert-platform">Cisco Networking Academy</div></td>
+          <td><div class="cert-platform">Security</div></td>
+          <td><div class="cert-year">2024</div></td>
+        </tr>
+        <tr>
+          <td><div class="cert-name">CLA: Programming Essentials in C++</div></td>
+          <td><div class="cert-platform">Cisco Networking Academy</div></td>
+          <td><div class="cert-platform">C++ Programming</div></td>
+          <td><div class="cert-year">2024</div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="page-section" id="contact">
+  <div class="section-header reveal">
+    <span class="section-num">vi.</span>
+    <h2 class="section-title">Get in <em>Touch</em></h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="contact-layout">
+    <div class="reveal">
+      <p class="contact-headline">Let's build something worth remembering.</p>
+      <p style="font-size:0.9rem;color:var(--muted);line-height:1.85;margin-bottom:2.5rem;">
+        I'm open to internships, collaborative projects, and conversations about tech, writing, or anything in between. My inbox is always open.
+      </p>
+      <a href="mailto:sanjanashimpi13@gmail.com" class="contact-line">
+        <span class="contact-line-label">Email</span>
+        <span class="contact-line-value">sanjanashimpi13@gmail.com</span>
+      </a>
+      <a href="tel:+919375897816" class="contact-line">
+        <span class="contact-line-label">Phone</span>
+        <span class="contact-line-value">+91 93758 97816</span>
+      </a>
+      <a href="https://github.com/sanjana-shimpi" target="_blank" class="contact-line">
+        <span class="contact-line-label">GitHub</span>
+        <span class="contact-line-value">github.com/sanjana-shimpi</span>
+      </a>
+      <a href="https://linkedin.com/in/sanjana-shimpi" target="_blank" class="contact-line">
+        <span class="contact-line-label">LinkedIn</span>
+        <span class="contact-line-value">linkedin.com/in/sanjana-shimpi</span>
+      </a>
+    </div>
+    <div class="reveal reveal-delay-1">
+      <label class="contact-form-label">Name</label>
+      <input class="contact-input" type="text" placeholder="Your name"/>
+      <label class="contact-form-label">Email</label>
+      <input class="contact-input" type="email" placeholder="your@email.com"/>
+      <label class="contact-form-label">Message</label>
+      <textarea class="contact-input" rows="5" placeholder="What would you like to discuss?" style="resize:vertical;"></textarea>
+      <button class="btn btn-filled" style="width:100%;padding-top:0.85rem;padding-bottom:0.85rem;cursor:pointer;">Send Message</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span>© 2025 Sanjana Shimpi</span>
+  <span>Computer Engineering · Mumbai</span>
+  <span>Open to Opportunities</span>
+</footer>
+
+<script>
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); }});
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+const secs = document.querySelectorAll('[id]');
+const links = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  secs.forEach(s => { if (window.scrollY >= s.offsetTop - 140) cur = s.id; });
+  links.forEach(a => {
+    const active = a.getAttribute('href') === '#' + cur;
+    a.style.color = active ? 'var(--accent)' : '';
+    a.style.letterSpacing = active ? '0.2em' : '';
+  });
+});
+</script>
+</body>
+</html>
